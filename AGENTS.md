@@ -40,8 +40,8 @@ When `make trivy` reports vulnerabilities whose fixed versions the distribution 
 
 **GitHub Actions Workflows:**
 
-- `.github/workflows/ci.yml`: Runs on push to main and on PR — format drift check, all linters, license_finder, rspec, and trivy; the rspec job builds the image and tests it; on push to main, after all checks pass, the build job publishes the tested layers via a run-scoped GHA cache
-- `.github/workflows/check_for_updates.yml`: Runs daily (and on push to main, or manually) — checks for image, library, GitHub Actions, and new release updates
+- `.github/workflows/ci.yml`: Runs on push to main and on PR — update check, format drift check, all linters, license_finder, rspec, and trivy; the rspec job builds the image and tests it; on push to main, after all checks pass, the build job publishes the tested layers via a run-scoped GHA cache
+- `.github/workflows/check_for_updates.yml`: Runs daily (or manually) — checks for image, library, GitHub Actions, and new release updates
 
 **Backup Strategy:**
 
