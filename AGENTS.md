@@ -40,7 +40,7 @@ When `make trivy` reports vulnerabilities whose fixed versions the distribution 
 
 **GitHub Actions Workflows:**
 
-- `.github/workflows/ci.yml`: Runs on push to main and on PR — update check, format drift check, all linters, license_finder, rspec, and trivy; the rspec job builds the image and tests it; on push to main, after all checks pass, the build job publishes the tested layers via a run-scoped GHA cache
+- `.github/workflows/ci.yml`: Runs on push to main, on PR, and manually — update check, format drift check, all linters, license_finder, rspec, and trivy; the rspec job builds the image and tests it; on main (push or manual run), after all checks pass, the build job publishes the tested layers via a run-scoped GHA cache
 - `.github/workflows/check_for_updates.yml`: Runs daily (or manually) — checks for image, library, GitHub Actions, and new release updates
 - `.github/workflows/trivy_published.yml`: Runs daily (or manually) — scans the published image for vulnerabilities
 
@@ -99,5 +99,6 @@ make rspec                              # Test the application (requires a local
 ## Decisions
 
 - **No Rack::Test unit tests**: The RSpec/Capybara specs already exercise the logic through real MySQL and HTTP; separating the DB connection and adding a test environment would outweigh the gain for an app this size. Revisit if the application logic grows substantially
+- **Permanent package upgrade in the image**: The Dockerfile always runs `apt-get upgrade` in the final stage instead of upgrading only the packages a CVE names, so Debian security fixes reach the image without a commit: when the published image has a CVE with a fixed version, run the CI workflow manually from GitHub to rebuild it, and tell rebuilds of the same commit apart by the `org.opencontainers.image.created` label; the cost is a slightly larger image and builds that depend on the Debian mirrors. The builder stage does not upgrade, because the gems' native extensions it builds link dynamically to the final stage's libraries, which Debian stable keeps ABI-compatible
 - **Inline Makefile one-liners**: The sed/awk post-processing in Makefile targets stays inline; it rarely changes, and extracting it would only add indirection
 - **No stylelint or slim-lint**: The stylesheet and template are small, and rendering problems are caught by the RSpec/Capybara specs. Revisit if the CSS grows
