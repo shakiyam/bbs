@@ -65,7 +65,7 @@ eslint: ## Lint JavaScript files
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/eslint.sh eslint.config.js 'public/**/*.js'
 
-format: dockerfmt shfmt yamlfmt ## Run all formatting
+format: dockerfmt oxfmt shfmt yamlfmt ## Run all formatting
 
 hadolint: ## Lint Dockerfile
 	@echo -e "\033[36m$@\033[0m"
@@ -90,6 +90,11 @@ lint: arbitre eslint hadolint kics markdownlint rubocop shellcheck zizmor ## Run
 markdownlint: ## Lint Markdown files
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/markdownlint-cli2.sh "*.md"
+
+# Limited to public because Oxfmt also formats YAML and Markdown, which yamlfmt and markdownlint cover
+oxfmt: ## Format JavaScript and CSS files
+	@echo -e "\033[36m$@\033[0m"
+	@./tools/oxfmt.sh public
 
 restart: backup stop start ## Restart with backup
 
