@@ -22,7 +22,7 @@ When `make trivy` reports vulnerabilities whose fixed versions the distribution 
 
 ```bash
 ./mysql.sh                              # Connect to MySQL database interactively
-./dev.sh                                # Run development container with live code reloading
+./dev.sh                                # Open a shell in a development container with the source mounted (restart `ruby app.rb` after changing app.rb)
 ```
 
 ## CI/CD and Automation
