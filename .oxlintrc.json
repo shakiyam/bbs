@@ -1,0 +1,21 @@
+{
+  "categories": { "correctness": "error" },
+  "env": { "browser": true },
+  "rules": {
+    "curly": ["error", "multi-line"],
+    "eqeqeq": ["error", "smart"],
+    "no-case-declarations": "error",
+    "no-console": "warn",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "no-undef": "error",
+    "no-unexpected-multiline": "error",
+    "no-useless-assignment": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "preserve-caught-error": "error"
+  }
+}

@@ -61,10 +61,6 @@ dockerfmt: ## Format Dockerfile
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/dockerfmt.sh -i 2 -n --space-redirects=false -w Dockerfile
 
-eslint: ## Lint JavaScript files
-	@echo -e "\033[36m$@\033[0m"
-	@./tools/eslint.sh eslint.config.js 'public/**/*.js'
-
 format: dockerfmt oxfmt shfmt yamlfmt ## Run all formatting
 
 hadolint: ## Lint Dockerfile
@@ -85,7 +81,7 @@ license_finder: build ## Check licenses of dependencies
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/license_finder.sh --from-image ghcr.io/shakiyam/bbs --decisions-file=dependency_decisions.yml
 
-lint: arbitre eslint hadolint kics markdownlint rubocop shellcheck zizmor ## Run all linting
+lint: arbitre hadolint kics markdownlint oxlint rubocop shellcheck zizmor ## Run all linting
 
 markdownlint: ## Lint Markdown files
 	@echo -e "\033[36m$@\033[0m"
@@ -95,6 +91,10 @@ markdownlint: ## Lint Markdown files
 oxfmt: ## Format JavaScript and CSS files
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/oxfmt.sh public
+
+oxlint: ## Lint JavaScript files
+	@echo -e "\033[36m$@\033[0m"
+	@./tools/oxlint.sh public
 
 restart: backup stop start ## Restart with backup
 
