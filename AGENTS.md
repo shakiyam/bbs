@@ -1,19 +1,8 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Project Overview
 
 A bulletin board system (BBS) built with Sinatra and MySQL, deployed with Docker Compose. See `README.md` for the technology stack and how to run.
-
-**Architecture:**
-
-- Single-page application with real-time validation
-- Paginated post list (page size: `POSTS_PER_PAGE` in `app.rb`)
-- CSRF protection with token rotation
-- Content Security Policy (CSP) for XSS prevention
-- Structured logging with container tagging
-- Read-only containers with tmpfs, resource limits, non-root user
 
 ## Common Development Commands
 
@@ -49,16 +38,7 @@ When `make trivy` reports vulnerabilities whose fixed versions the distribution 
 - Automatic backups on container stop/restart via Makefile; manual via `make backup`
 - Stored in `backup/` with timestamp; includes MySQL dump and container logs (gzipped)
 
-## Application Structure
-
-**Key Files:**
-
-- `app.rb`: Main Sinatra application with security, database, and routing
-- `views/index.slim`: Single page template
-- `public/js/character-counter.js`: Client-side validation and UI feedback
-- `compose.yaml`: Docker configuration with security and resource limits
-- `Dockerfile`: Multi-stage build with non-root user
-- `Makefile`: Build automation and container orchestration
+## Configuration
 
 **Environment Variables:**
 
@@ -69,7 +49,9 @@ Defined where they are used: the app reads them via `ENV.fetch`/`ENV[]` in `app.
 
 **Secrets:**
 
-MySQL passwords and the session secret are never passed as environment variables (they would remain visible in `docker inspect`). `generate_env.sh` writes them to `secrets/mysql_password.txt`, `secrets/mysql_root_password.txt`, and `secrets/session_secret.txt` (directory 0700, files 0644 so the non-root web container uid 5501 can read them), and Compose mounts them at `/run/secrets/` via file secrets. Because Compose cannot relabel file secrets, `generate_env.sh` labels `secrets/` with `container_file_t` on hosts with SELinux enabled. The app user is created by `db/create_user.sh`, sourced by the MySQL image entrypoint during first initialization.
+- MySQL passwords and the session secret are never passed as container environment variables, which would remain visible in `docker inspect`; Compose mounts the files under `secrets/` at `/run/secrets/` as file secrets
+- The secret files are 0644 so the non-root web container (uid 5501) can read them; the 0700 `secrets/` directory keeps other host users out
+- `generate_env.sh` labels `secrets/` with `container_file_t` on hosts with SELinux enabled, because Compose cannot relabel file secrets
 
 ## Testing
 
@@ -81,20 +63,9 @@ make rspec                              # Test the application (requires a local
 
 ## Code Quality Standards
 
-**Critical Requirements:**
-
 - After modifying files, run the formatter and linter matching the file type (see `make help`)
-- Do not add unnecessary comments unless they provide essential context
-
-**Style Guidelines:**
-
 - Use constant-time comparisons for security-sensitive operations
-- Use long-format options in shell scripts; implement proper error handling with colored output
-
-**Security Guidelines:**
-
 - Never expose passwords in process lists or logs
-- Follow the principle of least privilege for containers
 
 ## Decisions
 
